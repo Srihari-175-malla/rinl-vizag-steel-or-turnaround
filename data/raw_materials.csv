@@ -1,0 +1,7 @@
+material_id,material_name,category,origin_type,landed_cost_inr_per_t,supply_cap_tpd,min_contract_tpd,fe_pct,ash_pct,sulfur_pct,silica_pct,moisture_pct,naive_share_pct,notes
+ORE_NMDC_LF,NMDC Bailadila Lump & Fines,iron_ore,Domestic Rail (Captive-Adjacent PSU),4858.0,17500,6000,64.0,1.2,0.03,2.6,4.5,48.0,"Primary high-grade PSU ore; rail rake quota caps supply at 17,500 tpd"
+ORE_PVT_REG,Private Regional Iron Ore,iron_ore,Domestic Private Supplier,4249.0,16000,0,60.2,2.1,0.07,5.4,6.4,26.0,"Lower landed cost but higher silica, moisture, and lower Fe% burden efficiency"
+ORE_PELLET,Merchant Pellet Feed,iron_ore,Domestic Pellet Plant (Coastal/Odisha),6506.0,11500,2000,65.4,0.9,0.02,2.3,2.1,26.0,Premium Fe% and low moisture; improves BF permeability and reduces coke rate
+COAL_AUS_HCC,Imported Australian HCC,coal,Imported Seaborne (Gangavaram/Vizag Port),21513.0,10500,4500,0.0,9.4,0.54,5.0,8.2,68.0,Low-ash prime hard coking coal; high FX & seaborne spot price exposure
+COAL_DOM_WASH,Domestic Washed Coking Coal,coal,Domestic Coal India / Washery,11044.0,7200,1500,0.0,16.8,0.66,9.6,9.6,18.0,Cost-effective domestic blend coal; elevated ash & moisture constrain share
+COAL_PCI,Pulverized Coal Injection (PCI),coal,Imported Low-Vol PCI Blend,14776.0,3600,1200,0.0,10.6,0.44,5.7,7.4,14.0,Injected at BF tuyeres to replace costly coke; capped by raceway aerodynamics

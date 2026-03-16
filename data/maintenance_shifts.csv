@@ -1,0 +1,22 @@
+day_idx,day,shift_idx,shift_code,shift_label,base_crew_req,pm_extra_crew_req,total_crew_req,pm_window_flag,pm_task_duration_hrs,pm_task_desc,reg_wage_inr_shift,ot_wage_inr_shift,night_diff_inr_shift
+0,Mon,0,S1,Morning (06:00-14:00),7,0,7,0,0.0,Routine CM / Inspection,1850,2775,0
+0,Mon,1,S2,Afternoon (14:00-22:00),6,0,6,0,0.0,Routine CM / Inspection,1850,2775,120
+0,Mon,2,S3,Night (22:00-06:00),5,0,5,0,0.0,Routine CM / Inspection,1850,2775,420
+1,Tue,0,S1,Morning (06:00-14:00),7,4,11,1,3.0,BC-4 Idler & Belt Tracking PM,1850,2775,0
+1,Tue,1,S2,Afternoon (14:00-22:00),6,0,6,0,0.0,Routine CM / Inspection,1850,2775,120
+1,Tue,2,S3,Night (22:00-06:00),5,0,5,0,0.0,Routine CM / Inspection,1850,2775,420
+2,Wed,0,S1,Morning (06:00-14:00),7,0,7,0,0.0,Routine CM / Inspection,1850,2775,0
+2,Wed,1,S2,Afternoon (14:00-22:00),6,0,6,0,0.0,Routine CM / Inspection,1850,2775,120
+2,Wed,2,S3,Night (22:00-06:00),5,0,5,0,0.0,Routine CM / Inspection,1850,2775,420
+3,Thu,0,S1,Morning (06:00-14:00),7,4,11,1,3.5,BC-4 Hot Splice Inspection & Tensioning,1850,2775,0
+3,Thu,1,S2,Afternoon (14:00-22:00),6,0,6,0,0.0,Routine CM / Inspection,1850,2775,120
+3,Thu,2,S3,Night (22:00-06:00),5,0,5,0,0.0,Routine CM / Inspection,1850,2775,420
+4,Fri,0,S1,Morning (06:00-14:00),7,0,7,0,0.0,Routine CM / Inspection,1850,2775,0
+4,Fri,1,S2,Afternoon (14:00-22:00),6,0,6,0,0.0,Routine CM / Inspection,1850,2775,120
+4,Fri,2,S3,Night (22:00-06:00),5,0,5,0,0.0,Routine CM / Inspection,1850,2775,420
+5,Sat,0,S1,Morning (06:00-14:00),7,0,7,0,0.0,Routine CM / Inspection,1850,2775,0
+5,Sat,1,S2,Afternoon (14:00-22:00),6,0,6,0,0.0,Routine CM / Inspection,1850,2775,120
+5,Sat,2,S3,Night (22:00-06:00),4,0,4,0,0.0,Routine CM / Inspection,1850,2775,420
+6,Sun,0,S1,Morning (06:00-14:00),7,0,7,0,0.0,Routine CM / Inspection,1850,2775,0
+6,Sun,1,S2,Afternoon (14:00-22:00),6,5,11,1,4.0,BC-4 Chute Liner & Drive Gearbox PM,1850,2775,120
+6,Sun,2,S3,Night (22:00-06:00),4,0,4,0,0.0,Routine CM / Inspection,1850,2775,420

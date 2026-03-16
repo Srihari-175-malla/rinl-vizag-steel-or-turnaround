@@ -1,0 +1,5 @@
+product_id,product_name,margin_inr_per_t,rolling_hrs_per_t,yield_factor,setup_cost_inr,setup_hours,holding_cost_inr_per_t_wk,initial_inventory_t,min_ending_inv_t,demand_w1_t,demand_w2_t,demand_w3_t,demand_w4_t
+REB,Rebars (TMT),6860,0.0052,0.945,2800000,14.0,215,4500,2000,34000,36500,31000,37000
+WRD,Wire Rods,7640,0.0061,0.935,3600000,18.0,240,3200,1500,24000,20500,27500,22500
+STR,Structurals,8950,0.0074,0.925,5400000,26.0,285,2800,1200,18500,24500,16000,21000
+SPB,Special Bars,11470,0.0094,0.905,7900000,34.0,345,1800,1000,11500,14500,16500,12500
