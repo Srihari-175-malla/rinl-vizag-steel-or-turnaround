@@ -1,0 +1,7 @@
+lever,category,constraint_name,raw_dual_pi_inr,dual_implied_saving_cr_yr,exact_re_solve_saving_cr_yr
+Coal Ash Spec +0.5%,Quality Spec,Quality_Coal_Ash_Max,-1414.7297,358.88,358.88
+Ore Fe% Min -0.5%,Quality Spec,Quality_Ore_Fe_Min,434.0385,244.77,101.59
+PCI Injection Cap +500 tpd,Process Cap,Cap_Max_COAL_PCI,-5039.3243,91.97,91.97
+"NMDC Ore Allocation +1,000 tpd",Supply Cap,Cap_Max_ORE_NMDC_LF,-1040.3462,37.97,37.97
+Coal Sulfur Spec +0.02%,Quality Spec,Quality_Coal_Sulfur_Max,0.0,0.0,-0.0
+Total Moisture Spec +0.5%,Quality Spec,Quality_Total_Moisture_Max,0.0,0.0,-0.0

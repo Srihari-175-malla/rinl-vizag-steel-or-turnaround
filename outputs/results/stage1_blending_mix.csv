@@ -1,0 +1,7 @@
+material_id,material_name,category,landed_cost_inr_per_t,supply_cap_tpd,naive_tpd,optimal_tpd,delta_tpd,cap_util_pct,naive_cost_cr_day,optimal_cost_cr_day
+ORE_NMDC_LF,NMDC Bailadila Lump & Fines,iron_ore,4858.0,17500,14832.0,17500.0,2668.0,100.0,7.205,8.502
+ORE_PVT_REG,Private Regional Iron Ore,iron_ore,4249.0,16000,8034.0,9550.0,1516.0,59.7,3.414,4.058
+ORE_PELLET,Merchant Pellet Feed,iron_ore,6506.0,11500,8034.0,3850.0,-4184.0,33.5,5.227,2.505
+COAL_AUS_HCC,Imported Australian HCC,coal,21513.0,10500,9452.0,7127.0,-2325.0,67.9,20.334,15.332
+COAL_DOM_WASH,Domestic Washed Coking Coal,coal,11044.0,7200,2502.0,3173.0,671.0,44.1,2.763,3.504
+COAL_PCI,Pulverized Coal Injection (PCI),coal,14776.0,3600,1946.0,3600.0,1654.0,100.0,2.875,5.319
