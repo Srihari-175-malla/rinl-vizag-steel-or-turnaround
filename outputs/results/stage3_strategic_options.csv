@@ -1,0 +1,4 @@
+option,capex_cr,annual_opex_incr_cr,bc4_oee_pct,bc4_hm_tpd,system_hm_tpd,annual_hm_recovered_t,avoided_downtime_value_cr_yr,net_annual_benefit_cr_yr,three_yr_net_value_cr,three_yr_roi_pct,payback_months
+1. Reactive Baseline (Status Quo),0.0,0.0,70.59,17657.0,17657.0,0.0,0.0,0.0,0.0,0.0,0.0
+2. PM + Condition Monitoring (Low-Capex),14.5,6.5,80.06,20025.0,20025.0,805106.0,92.26,85.76,242.78,1674.4,2.0
+3. Redundant Conveyor Bypass (Heavy Capex),65.0,4.5,86.78,21707.0,20063.0,817867.0,94.37,89.87,204.6,314.8,8.7

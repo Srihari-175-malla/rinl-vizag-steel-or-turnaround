@@ -1,0 +1,87 @@
+{
+  "stage": "Stage 3: Conveyor Reliability, OEE & Maintenance Shift MILP",
+  "solver": "PuLP CBC",
+  "solver_status": "Optimal",
+  "viability_target_tpd": 19000.0,
+  "bottleneck": {
+    "line_id": "RMHP_BC4_HIGH",
+    "stage_name": "BC-4 BF Highline Feed",
+    "availability_pct": 81.09,
+    "performance_pct": 89.2,
+    "quality_pct": 97.6,
+    "oee_pct": 70.59,
+    "effective_hm_tpd": 17657.0,
+    "shortfall_vs_19k_tpd": 1343.0
+  },
+  "littles_law_buffer": {
+    "bottleneck_id": "RMHP_BC4_HIGH",
+    "bottleneck_name": "BC-4 BF Highline Feed",
+    "feed_rate_lambda_tph": 1858.2,
+    "mttr_mean_hrs": 4.2,
+    "target_insulation_hrs": 6.09,
+    "required_buffer_mean_t": 7805.0,
+    "required_buffer_safe_t": 11317.0,
+    "current_live_buffer_t": 3400.0,
+    "current_buffer_cover_hrs": 1.83,
+    "buffer_deficit_vs_mttr_t": 4405.0,
+    "buffer_deficit_vs_safe_t": 7917.0,
+    "existing_bin_capacity_t": 12000.0
+  },
+  "strategic_options": [
+    {
+      "option": "1. Reactive Baseline (Status Quo)",
+      "capex_cr": 0.0,
+      "annual_opex_incr_cr": 0.0,
+      "bc4_oee_pct": 70.59,
+      "bc4_hm_tpd": 17657.0,
+      "system_hm_tpd": 17657.0,
+      "annual_hm_recovered_t": 0.0,
+      "avoided_downtime_value_cr_yr": 0.0,
+      "net_annual_benefit_cr_yr": 0.0,
+      "three_yr_net_value_cr": 0.0,
+      "three_yr_roi_pct": 0.0,
+      "payback_months": 0.0
+    },
+    {
+      "option": "2. PM + Condition Monitoring (Low-Capex)",
+      "capex_cr": 14.5,
+      "annual_opex_incr_cr": 6.5,
+      "bc4_oee_pct": 80.06,
+      "bc4_hm_tpd": 20025.0,
+      "system_hm_tpd": 20025.0,
+      "annual_hm_recovered_t": 805106.0,
+      "avoided_downtime_value_cr_yr": 92.26,
+      "net_annual_benefit_cr_yr": 85.76,
+      "three_yr_net_value_cr": 242.78,
+      "three_yr_roi_pct": 1674.4,
+      "payback_months": 2.0
+    },
+    {
+      "option": "3. Redundant Conveyor Bypass (Heavy Capex)",
+      "capex_cr": 65.0,
+      "annual_opex_incr_cr": 4.5,
+      "bc4_oee_pct": 86.78,
+      "bc4_hm_tpd": 21707.0,
+      "system_hm_tpd": 20063.0,
+      "annual_hm_recovered_t": 817867.0,
+      "avoided_downtime_value_cr_yr": 94.37,
+      "net_annual_benefit_cr_yr": 89.87,
+      "three_yr_net_value_cr": 204.6,
+      "three_yr_roi_pct": 314.8,
+      "payback_months": 8.7
+    }
+  ],
+  "maintenance_shift_milp": {
+    "solver_status": "Optimal",
+    "crew_pool_size": 26,
+    "total_required_person_shifts": 137,
+    "total_assigned_regular_shifts": 130,
+    "total_assigned_ot_shifts": 7,
+    "weekly_labor_cost_inr": 279425.0,
+    "weekly_reg_cost_inr": 259160.0,
+    "weekly_ot_cost_inr": 20265.0,
+    "annualized_labor_cost_cr": 1.45,
+    "baseline_unopt_weekly_inr": 318544.0,
+    "ot_share_pct": 5.11
+  }
+}

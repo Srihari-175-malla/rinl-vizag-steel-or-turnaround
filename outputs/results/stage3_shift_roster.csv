@@ -1,0 +1,22 @@
+day,shift_code,required_crew,pm_window_flag,pm_task_desc,assigned_regular,assigned_overtime,assigned_total,surplus
+Mon,S1,7,0,Routine CM / Inspection,7,0,7,0
+Mon,S2,6,0,Routine CM / Inspection,4,2,6,0
+Mon,S3,5,0,Routine CM / Inspection,5,0,5,0
+Tue,S1,11,1,BC-4 Idler & Belt Tracking PM,11,0,11,0
+Tue,S2,6,0,Routine CM / Inspection,6,0,6,0
+Tue,S3,5,0,Routine CM / Inspection,5,0,5,0
+Wed,S1,7,0,Routine CM / Inspection,7,0,7,0
+Wed,S2,6,0,Routine CM / Inspection,6,0,6,0
+Wed,S3,5,0,Routine CM / Inspection,5,0,5,0
+Thu,S1,11,1,BC-4 Hot Splice Inspection & Tensioning,11,0,11,0
+Thu,S2,6,0,Routine CM / Inspection,6,0,6,0
+Thu,S3,5,0,Routine CM / Inspection,5,0,5,0
+Fri,S1,7,0,Routine CM / Inspection,7,0,7,0
+Fri,S2,6,0,Routine CM / Inspection,6,0,6,0
+Fri,S3,5,0,Routine CM / Inspection,5,0,5,0
+Sat,S1,7,0,Routine CM / Inspection,7,0,7,0
+Sat,S2,6,0,Routine CM / Inspection,6,0,6,0
+Sat,S3,4,0,Routine CM / Inspection,4,0,4,0
+Sun,S1,7,0,Routine CM / Inspection,7,0,7,0
+Sun,S2,11,1,BC-4 Chute Liner & Drive Gearbox PM,6,5,11,0
+Sun,S3,4,0,Routine CM / Inspection,4,0,4,0
