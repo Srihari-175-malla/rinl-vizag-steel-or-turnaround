@@ -71,6 +71,63 @@
       "payback_months": 8.7
     }
   ],
+  "pm_cbm_uptime_sensitivity": [
+    {
+      "realization_pct": 10,
+      "unplanned_dt_hrs_day": 3.29,
+      "bc4_oee_pct": 71.51,
+      "system_hm_tpd": 17888.0,
+      "hm_gain_tpd": 230.0,
+      "net_annual_benefit_cr_yr": 2.49,
+      "three_yr_net_value_cr": -7.04,
+      "three_yr_roi_pct": -48.6,
+      "payback_months": 70.0
+    },
+    {
+      "realization_pct": 25,
+      "unplanned_dt_hrs_day": 3.05,
+      "bc4_oee_pct": 72.91,
+      "system_hm_tpd": 18236.0,
+      "hm_gain_tpd": 579.0,
+      "net_annual_benefit_cr_yr": 16.06,
+      "three_yr_net_value_cr": 33.69,
+      "three_yr_roi_pct": 232.3,
+      "payback_months": 10.8
+    },
+    {
+      "realization_pct": 50,
+      "unplanned_dt_hrs_day": 2.65,
+      "bc4_oee_pct": 75.26,
+      "system_hm_tpd": 18823.0,
+      "hm_gain_tpd": 1166.0,
+      "net_annual_benefit_cr_yr": 38.96,
+      "three_yr_net_value_cr": 102.38,
+      "three_yr_roi_pct": 706.1,
+      "payback_months": 4.5
+    },
+    {
+      "realization_pct": 75,
+      "unplanned_dt_hrs_day": 2.25,
+      "bc4_oee_pct": 77.64,
+      "system_hm_tpd": 19420.0,
+      "hm_gain_tpd": 1763.0,
+      "net_annual_benefit_cr_yr": 62.19,
+      "three_yr_net_value_cr": 172.08,
+      "three_yr_roi_pct": 1186.7,
+      "payback_months": 2.8
+    },
+    {
+      "realization_pct": 100,
+      "unplanned_dt_hrs_day": 1.85,
+      "bc4_oee_pct": 80.06,
+      "system_hm_tpd": 20025.0,
+      "hm_gain_tpd": 2368.0,
+      "net_annual_benefit_cr_yr": 85.76,
+      "three_yr_net_value_cr": 242.78,
+      "three_yr_roi_pct": 1674.4,
+      "payback_months": 2.0
+    }
+  ],
   "maintenance_shift_milp": {
     "solver_status": "Optimal",
     "crew_pool_size": 26,
@@ -81,7 +138,6 @@
     "weekly_reg_cost_inr": 259160.0,
     "weekly_ot_cost_inr": 20265.0,
     "annualized_labor_cost_cr": 1.45,
-    "baseline_unopt_weekly_inr": 318544.0,
     "ot_share_pct": 5.11
   }
 }

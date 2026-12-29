@@ -25,7 +25,7 @@ RINL Visakhapatnam Steel Plant (7.3 MTPA liquid steel capacity, 3 Blast Furnaces
 - **Stage 1 — Procurement Cost Savings:** **₹948.48 Cr/yr (-6.21%)**, reducing burden cost from **₹21,556/t to ₹20,217/t HM** (500-trial Monte Carlo P50: **₹14,220 Cr/yr**; P95: **₹15,355 Cr/yr**; CaR95: **+₹1,135 Cr/yr**).
 - **Stage 2 — Rolling Mill Margin Uplift:** **+₹5.08 Cr / 4 weeks (₹66.0 Cr/yr annualized)** vs. greedy myopic baseline, eliminating **3 changeovers (78.0 mill-hours / 4 weeks)**.
 - **Stage 3 — Bottleneck Recovery & Workforce:**
-  - **PM + Condition Monitoring (Option 2, ₹14.5 Cr Capex, ₹6.5 Cr/yr Opex):** Raises BC-4 OEE from **70.59% -> 80.06%**, lifting effective capacity from **17,657 -> 20,025 tpd HM**, delivering **₹85.76 Cr/yr net benefit** (**1,674.4% 3-yr ROI**, **2.0-month payback**).
+  - **PM + Condition Monitoring (Option 2, ₹14.5 Cr Capex, ₹6.5 Cr/yr Opex — *dependent on assumed uptime gains*):** Assuming full realization (`unplanned downtime 3.45 → 1.85 h/d`, `performance 89.2% → 92.6%`, `quality 97.6% → 98.2%`), raises BC-4 OEE from **70.59% -> 80.06%**, lifting effective capacity from **17,657 -> 20,025 tpd HM**, delivering **₹85.76 Cr/yr net benefit** (**1,674.4% 3-yr ROI**, **2.0-month payback**). At **10% realization**, 3-yr ROI turns negative (**−48.6%**, `70.0 mo` payback); at **25%/50%/75%**, ROI is **232.3% / 706.1% / 1,186.7%**. See `outputs/results/stage3_pm_cbm_sensitivity.csv`.
   - **Maintenance Crew Roster MILP:** Covers all 137 weekly person-shifts—including locked PM windows (`Tue S1`, `Thu S1`, `Sun S2`)—with a lean 26-technician pool (**130 Regular + 7 OT shifts, 5.1% OT share**) at **₹2,79,425/week** (**₹1.45 Cr/yr**), zero clopening turnarounds.
 
 ## 5. Recommended 90-Day Rollout Roadmap

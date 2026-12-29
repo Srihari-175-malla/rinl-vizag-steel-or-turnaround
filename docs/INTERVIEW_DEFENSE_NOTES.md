@@ -53,8 +53,8 @@ Subject to:
 - **Tightened Bound:**
   $$M_{pt}^{\text{tight}} = \min\!\left(\sum_{k=t}^{T} d_{pk} + I_{pT} - \mathbf{1}_{t=1} I_{p0},\; \text{Cap}_p^{\text{stand}},\; \frac{710 - s_p}{r_p},\; 108{,}000 \cdot \gamma_p\right)$$
 - **Why Tightening Works:** In the LP relaxation, $y_{pt} = x_{pt} / M_{pt}$. Shrinking $M_{pt}$ forces the LP relaxation to pay a **larger fraction of setup cost $K_p$ and setup hours $s_p$**, cutting off fractional cheating solutions:
-  - Weak Big-M LP Bound: **₹293.2501 Cr** (Integrality Gap: **1.553%**, Solve: **64.5 ms**)
-  - Tight Bound LP Bound: **₹291.5141 Cr** (Integrality Gap: **0.952%**, Solve: **52.3 ms**)
+  - Weak Big-M LP Bound: **₹293.2501 Cr** (Integrality Gap: **1.553%**, Solve: **57.1 ms**)
+  - Tight Bound LP Bound: **₹291.5141 Cr** (Integrality Gap: **0.952%**, Solve: **88.0 ms**)
   - Integer Optimum $z^*$ (both match identically!): **₹288.7649 Cr** (**13 setups, 290.0 hrs**)
   - **Integrality Gap Reduction:** **38.7%** (`1.553% -> 0.952%`).
   - *Note on Profit-Max Validity:* Earlier without $I_{pT} = I_{pT}^{\text{target}}$, remaining-demand bounds were **invalid** for a profit-maximizing model (because producing extra W4 inventory yielded positive margin $m_p - h_p$). Fixing the end-of-horizon order-book target eliminated the W4 artifact *and* made $M_{pt}^{\text{tight}}$ 100% mathematically exact.

@@ -25,10 +25,20 @@ This repository delivers a **3-stage, end-to-end Operations Research turnaround 
 | **Stage 1: Raw Material Blending** | Continuous LP (`PuLP/CBC`) + Dual Extraction | ₹41.82 Cr/day (₹21,556/t HM) | ₹39.22 Cr/day (₹20,217/t HM) | **₹948.48 Cr/yr saved (-6.21%)** |
 | **Stage 1: Cost-at-Risk Stress** | 500-Trial Recourse Monte Carlo (`HiGHS`) | Naive P95: ₹16,600 Cr/yr | LP P50: ₹14,220 / P95: ₹15,355 Cr/yr | **₹946.3 Cr/yr mean savings** (`±20%` HCC shock) |
 | **Stage 2: Campaign Scheduling** | 4-Week Multi-Period MILP (`PuLP/CBC`) | Greedy: ₹283.69 Cr (16 setups / 368 h) | MILP: ₹288.76 Cr (13 setups / 290 h) | **+₹5.08 Cr/4-wk (+₹66.0 Cr/yr)**, **78.0 h saved** |
-| **Stage 2: Formulation Tightness** | Weak Big-M (`50k`) vs. Exact Tight Bound ($M_{pt}$) | LP Gap: **1.553%** (`64.5 ms`) | LP Gap: **0.952%** (`52.3 ms`) | **-38.7% integrality gap** (exact same $z^*$) |
+| **Stage 2: Formulation Tightness** | Weak Big-M (`50k`) vs. Exact Tight Bound ($M_{pt}$) | LP Gap: **1.553%** (`57.1 ms`) | LP Gap: **0.952%** (`88.0 ms`) | **-38.7% integrality gap** (exact same $z^*$) |
 | **Stage 3: OEE & Bottleneck** | OEE (`A×P×Q`) + Little's Law ($L = \lambda W$) | BC-4: **70.59% OEE** (`17,657 tpd HM`) | Buffer: `1.83 h` vs `6.09 h` safe target | **-1,343 tpd deficit**; **7,917 t buffer shortfall** |
-| **Stage 3: Reliability Strategy** | 3-Yr Capex vs. PM+CBM Comparison | Reactive: `17,657 tpd` (₹0 net) | **PM+CBM (`₹14.5 Cr`)**: `20,025 tpd` | **1,674.4% 3-Yr ROI | 2.0 mo payback** (beats ₹65 Cr Bypass 3-yr net by +₹38.2 Cr) |
-| **Stage 3: Crew Scheduling** | 7-Day × 3-Shift Binary MILP (`PuLP/CBC`) | Unoptimized OT (~14% higher cost) | 130 Reg + 7 OT shifts (`26` techs) | **₹2,79,425/wk** (`5.11%` OT, zero clopenings) |
+| **Stage 3: Reliability Strategy*** | 3-Yr Capex vs. PM+CBM Comparison | Reactive: `17,657 tpd` (₹0 net) | **PM+CBM (`₹14.5 Cr`)**: `20,025 tpd` | **1,674.4% 3-yr ROI \| 2.0 mo payback** *(assumes full uptime gain; see table below)* |
+| **Stage 3: Crew Scheduling** | 7-Day × 3-Shift Binary MILP (`PuLP/CBC`) | — | 130 Reg + 7 OT shifts (`26` techs) | **₹2,79,425/wk** (`5.11%` OT, zero clopenings) |
+
+*\*Option 2 (PM + CBM) ROI depends directly on assumed uptime/OEE gains (`unplanned downtime 3.45 → 1.85 h/d`, `performance 89.2% → 92.6%`, `quality 97.6% → 98.2%`). Sensitivity table (`outputs/results/stage3_pm_cbm_sensitivity.csv`):*
+
+| Assumed Gain Realized | Unplanned DT (h/d) | BC-4 OEE | System HM (tpd) | Net Annual Benefit | 3-Yr Net Value | 3-Yr ROI | Payback |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **10%** | 3.29 | 71.51% | 17,888 | ₹2.49 Cr/yr | −₹7.04 Cr | **−48.6%** | 70.0 mo |
+| **25%** | 3.05 | 72.91% | 18,236 | ₹16.06 Cr/yr | ₹33.69 Cr | **232.3%** | 10.8 mo |
+| **50%** | 2.65 | 75.26% | 18,823 | ₹38.96 Cr/yr | ₹102.38 Cr | **706.1%** | 4.5 mo |
+| **75%** | 2.25 | 77.64% | 19,420 | ₹62.19 Cr/yr | ₹172.08 Cr | **1,186.7%** | 2.8 mo |
+| **100% (Base Case)** | 1.85 | 80.06% | 20,025 | ₹85.76 Cr/yr | ₹242.78 Cr | **1,674.4%** | 2.0 mo |
 
 ---
 

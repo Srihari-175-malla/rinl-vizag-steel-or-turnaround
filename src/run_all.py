@@ -56,7 +56,7 @@ def print_executive_summary() -> None:
         ("Stage 2 — Tightness", "Integrality Gap (Weak -> Tight)", f"{s2['weak_big_m']['integrality_gap_pct']:.2f}% -> {s2['tight_bound']['integrality_gap_pct']:.2f}% (-{s2['integrality_gap_reduction_pct']:.1f}%)"),
         ("Stage 3 — OEE Diagnostic", "Bottleneck Line & OEE", f"{b['stage_name']} ({b['oee_pct']:.1f}% OEE, {b['effective_hm_tpd']:,.0f} tpd)"),
         ("Stage 3 — Little's Law", "Buffer Cover vs. Safe Target", f"{ll['current_buffer_cover_hrs']:.1f} h vs. {ll['target_insulation_hrs']:.1f} h (Deficit {ll['buffer_deficit_vs_safe_t']:,.0f} t)"),
-        ("Stage 3 — Option 2 (PM+CBM)", "3-Yr ROI & Payback", f"{pm_opt['three_yr_roi_pct']:,.1f}% ROI | {pm_opt['payback_months']:.1f} mo | Rs {pm_opt['net_annual_benefit_cr_yr']:.1f} Cr/yr"),
+        ("Stage 3 — Option 2 (PM+CBM*)", "3-Yr ROI & Payback (*assumed)", f"{pm_opt['three_yr_roi_pct']:,.1f}% ROI | {pm_opt['payback_months']:.1f} mo | Rs {pm_opt['net_annual_benefit_cr_yr']:.1f} Cr/yr"),
         ("Stage 3 — Option 3 (Bypass)", "3-Yr ROI & Payback (Rs 65 Cr)", f"{cap_opt['three_yr_roi_pct']:,.1f}% ROI | {cap_opt['payback_months']:.1f} mo | Rs {cap_opt['net_annual_benefit_cr_yr']:.1f} Cr/yr"),
         ("Stage 3 — Shift MILP", "Status & Weekly Labor Cost", f"{sm['solver_status']} | Rs {sm['weekly_labor_cost_inr']:,.0f}/wk ({sm['total_assigned_ot_shifts']} OT)"),
     ]

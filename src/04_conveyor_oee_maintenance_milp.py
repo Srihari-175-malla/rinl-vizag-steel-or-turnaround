@@ -164,6 +164,53 @@ def evaluate_strategic_options(oee_df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def compute_pm_cbm_sensitivity(oee_df: pd.DataFrame) -> pd.DataFrame:
+    """Sensitivity of Option 2 (PM + CBM) 3-yr ROI and payback to assumed uptime-gain realization."""
+    bc4 = oee_df[oee_df["line_id"] == "RMHP_BC4_HIGH"].iloc[0]
+    base_tpd = float(bc4["effective_hm_tpd"])
+    base_dt = float(bc4["unplanned_dt_hrs_day"])
+    base_perf = float(bc4["performance_eff_pct"])
+    base_qual = float(bc4["quality_yield_pct"])
+    other_stages_min_tpd = float(oee_df[oee_df["line_id"] != "RMHP_BC4_HIGH"]["effective_hm_tpd"].min())
+
+    capex_cr = 14.5
+    opex_incr_cr = 6.5
+    target_dt, target_perf, target_qual = 1.85, 92.6, 98.2
+    target_ot_saved_cr = 4.8 - 1.1
+
+    rows = []
+    for frac in [0.10, 0.25, 0.50, 0.75, 1.00]:
+        new_dt = base_dt - frac * (base_dt - target_dt)
+        new_perf = base_perf + frac * (target_perf - base_perf)
+        new_qual = base_qual + frac * (target_qual - base_qual)
+        op_hrs = float(bc4["planned_hrs_per_day"]) - new_dt - float(bc4["changeover_hrs_day"])
+        avail = op_hrs / float(bc4["planned_hrs_per_day"])
+        oee = avail * (new_perf / 100.0) * (new_qual / 100.0)
+        bc4_hm = float(bc4["rated_tph"]) * float(bc4["planned_hrs_per_day"]) * oee * float(bc4["hm_equiv_factor"])
+        plant_hm = min(bc4_hm, other_stages_min_tpd)
+        tonnes_rec_yr = max(0.0, (plant_hm - base_tpd) * OPERATING_DAYS_PER_YEAR)
+        gross_val_cr_yr = (tonnes_rec_yr * CONTRIBUTION_MARGIN_PER_T_HM) / 1e7
+        ot_saved_cr_yr = frac * target_ot_saved_cr
+        net_ann_cr = gross_val_cr_yr + ot_saved_cr_yr - opex_incr_cr
+        three_yr_net_cr = 3.0 * net_ann_cr - capex_cr
+        roi_3yr_pct = 100.0 * three_yr_net_cr / capex_cr
+        payback_mo = (capex_cr / net_ann_cr) * 12.0 if net_ann_cr > 0 else float("inf")
+        rows.append(
+            {
+                "realization_pct": int(round(frac * 100)),
+                "unplanned_dt_hrs_day": round(new_dt, 2),
+                "bc4_oee_pct": round(oee * 100.0, 2),
+                "system_hm_tpd": round(plant_hm, 0),
+                "hm_gain_tpd": round(plant_hm - base_tpd, 0),
+                "net_annual_benefit_cr_yr": round(net_ann_cr, 2),
+                "three_yr_net_value_cr": round(three_yr_net_cr, 2),
+                "three_yr_roi_pct": round(roi_3yr_pct, 1),
+                "payback_months": round(payback_mo, 1) if np.isfinite(payback_mo) else None,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def solve_maintenance_shift_milp(shifts_df: pd.DataFrame) -> tuple[str, dict, pd.DataFrame]:
     """7-day x 3-shift Maintenance Crew Scheduling MILP in PuLP (CBC)."""
     days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -259,8 +306,6 @@ def solve_maintenance_shift_milp(shifts_df: pd.DataFrame) -> tuple[str, dict, pd
         )
     roster_df = pd.DataFrame(slot_rows)
 
-    # Naive unoptimized staffing benchmark (fixed 12% emergency OT from unscheduled breakdowns)
-    baseline_unopt_cost_inr = total_cost_inr * 1.14
     metrics = {
         "solver_status": status,
         "crew_pool_size": NUM_TECHNICIANS,
@@ -271,7 +316,6 @@ def solve_maintenance_shift_milp(shifts_df: pd.DataFrame) -> tuple[str, dict, pd
         "weekly_reg_cost_inr": round(reg_cost_inr, 0),
         "weekly_ot_cost_inr": round(ot_cost_inr, 0),
         "annualized_labor_cost_cr": round((total_cost_inr * 52.0) / 1e7, 2),
-        "baseline_unopt_weekly_inr": round(baseline_unopt_cost_inr, 0),
         "ot_share_pct": round(100.0 * total_ot / max(1.0, total_reg + total_ot), 2),
     }
     return status, metrics, roster_df
@@ -352,7 +396,7 @@ def plot_stage3_chart(oee_df: pd.DataFrame, roster_df: pd.DataFrame, littles: di
     foot = (
         f"Little's Law Buffer Check (BC-4 @ {littles['feed_rate_lambda_tph']:,.0f} tph): Current {littles['current_live_buffer_t']:,.0f} t ({littles['current_buffer_cover_hrs']:.1f}h) "
         f"vs. Safe Req {littles['required_buffer_safe_t']:,.0f} t ({littles['target_insulation_hrs']:.1f}h)  |  "
-        f"PM+CBM 3-Yr ROI: {pm_opt['three_yr_roi_pct']:,.0f}% (Payback {pm_opt['payback_months']:.1f} mo) vs. ₹65 Cr Bypass: {cap_opt['three_yr_roi_pct']:,.0f}% ({cap_opt['payback_months']:.1f} mo)"
+        f"PM+CBM 3-Yr ROI (assumes full uptime gain): {pm_opt['three_yr_roi_pct']:,.0f}% ({pm_opt['payback_months']:.1f} mo) vs. ₹65 Cr Bypass: {cap_opt['three_yr_roi_pct']:,.0f}% ({cap_opt['payback_months']:.1f} mo)"
     )
     fig.suptitle(
         "RINL Vizag Steel — Stage 3: Conveyor Reliability, OEE Bottleneck & Maintenance Shift MILP",
@@ -380,11 +424,13 @@ def main() -> None:
     oee_df = compute_oee_diagnostics(oee_raw)
     littles = compute_littles_law_buffer(oee_df)
     strat_df = evaluate_strategic_options(oee_df)
+    sens_df = compute_pm_cbm_sensitivity(oee_df)
     status, shift_metrics, roster_df = solve_maintenance_shift_milp(shifts_df)
     assert status == "Optimal", f"Stage 3 shift MILP did not reach Optimal: {status}"
 
     oee_df.to_csv(RESULTS_DIR / "stage3_oee_diagnostics.csv", index=False)
     strat_df.to_csv(RESULTS_DIR / "stage3_strategic_options.csv", index=False)
+    sens_df.to_csv(RESULTS_DIR / "stage3_pm_cbm_sensitivity.csv", index=False)
     roster_df.to_csv(RESULTS_DIR / "stage3_shift_roster.csv", index=False)
 
     bc4_row = oee_df[oee_df["line_id"] == "RMHP_BC4_HIGH"].iloc[0]
@@ -405,6 +451,7 @@ def main() -> None:
         },
         "littles_law_buffer": littles,
         "strategic_options": strat_df.to_dict(orient="records"),
+        "pm_cbm_uptime_sensitivity": sens_df.to_dict(orient="records"),
         "maintenance_shift_milp": shift_metrics,
     }
     with open(RESULTS_DIR / "stage3_summary.json", "w", encoding="utf-8") as f:
