@@ -74,8 +74,7 @@ rinl-vizag-steel-or-turnaround/
 │   ├── charts/                           # 300 DPI publication-grade PNG dashboards (3 charts)
 │   └── results/                          # Stage CSV tables & JSON summaries
 ├── docs/
-│   ├── EXECUTIVE_CASE_BRIEF.md           # 1-page Plant Manager & Executive Decision Brief
-│   └── INTERVIEW_DEFENSE_NOTES.md        # Pure-OR math formulations, duals, Big-M & Q&A cheat sheet
+│   └── EXECUTIVE_CASE_BRIEF.md           # 1-page Plant Manager & Executive Decision Brief
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -99,7 +98,6 @@ All outputs are regenerated deterministically (`seed=42`) in ~15–20 seconds wi
 
 ## Methodology Highlights & Deep-Dive Docs
 - **[Executive Case Brief](docs/EXECUTIVE_CASE_BRIEF.md):** Problem -> Root Causes -> Formulations & Trade-Offs -> Quantified Impact -> 90-Day Rollout.
-- **[Interview Defense Notes](docs/INTERVIEW_DEFENSE_NOTES.md):** Full mathematical notation (sets, variables, constraints), linearized dual/shadow price derivation (including basis-change behavior on `Ore Fe% Min -0.5%`), Big-M tightening mechanics, and Theory of Constraints discussion.
 
 ### Key OR Engineering Takeaways
 1. **Explicit Dual Extraction:** Keeping supply bounds as named constraints (rather than variable `upBound`/`lowBound`) guarantees exact non-zero `constraint.pi` values in PuLP/CBC instead of pushing duals onto variable reduced costs.
